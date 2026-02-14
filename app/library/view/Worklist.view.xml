@@ -1,0 +1,68 @@
+<mvc:View controllerName="my.library.app.controller.Worklist"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:semantic="sap.f.semantic">
+
+    <Page title="{i18n>appTitle}">
+        <content>
+            <Table id="table" width="auto" items="{
+                path: '/Books',
+                sorter: {
+                    path: 'bookName',
+                    descending: false
+                }
+            }" noDataText="{i18n>tableNoDataText}" growing="true" growingScrollToLoad="true">
+                
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title id="tableHeader" text="Books"/>
+                        <ToolbarSpacer />
+                        <SearchField id="searchField" tooltip="{i18n>worklistSearchTooltip}" search=".onSearch" width="auto"/>
+                        
+                        <Button icon="sap-icon://excel-attachment" press=".onDownloadExcel" tooltip="Download Excel"/>
+                        <Button icon="sap-icon://pdf-attachment" press=".onDownloadPDF" tooltip="Download PDF"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column><Text text="Book Name"/></Column>
+                    <Column><Text text="Author"/></Column>
+                    <Column hAlign="End"><Text text="Year"/></Column>
+                    <Column><Text text="Status"/></Column>
+                    <Column hAlign="Center"><Text text="Actions"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <ObjectIdentifier title="{bookName}"/>
+                            <Text text="{author}"/>
+                            <Text text="{
+                                path: 'year',
+                                type: 'sap.ui.model.type.Integer',
+                                formatOptions: {
+                                    groupingEnabled: false
+                                }
+                            }"/>
+                            <ObjectStatus 
+                                text="{= ${isAvailable} ? 'Available' : 'Out of Stock' }" 
+                                state="{= ${isAvailable} ? 'Success' : 'Error' }" />
+                            
+                            <HBox justifyContent="Center">
+                                <Button icon="sap-icon://edit" press=".onEdit" type="Transparent" tooltip="Edit"/>
+                                <Button icon="sap-icon://delete" press=".onDelete" type="Reject" tooltip="Delete" class="sapUiTinyMarginBegin"/>
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button id="addButton" icon="sap-icon://add" text="Add Book" type="Emphasized" press=".onAdd"/>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
